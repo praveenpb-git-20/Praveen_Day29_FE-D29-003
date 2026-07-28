@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dynamic Admin Dashboard</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="responsive.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- ===============================
+            Sidebar Navigation
+    ================================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>SmartFlow</span>
+        </div>
+
+        <ul class="menu">
+
+            <li class="active">
+
+                <a href="#">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="#usersSection">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Users</span>
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="#revenueSection">
+                    <i class="fa-solid fa-money-bill"></i>
+                    <span>Revenue</span>
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="#projectsSection">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <span>Projects</span>
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="#tasksSection">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Tasks</span>
+                </a>
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ===============================
+             Main Content
+    ================================= -->
+
+    <main class="main">
+
+        <!-- Top Navigation -->
+
+        <header class="topbar">
+
+            <div class="left-section">
+
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h2>
+                    Dashboard
+                </h2>
+
+            </div>
+
+            <!-- Search -->
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-search"></i>
+
+                <input 
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search records..."
+                >
+
+            </div>
+
+            <!-- Profile -->
+
+            <div class="profile">
+
+                <img 
+                    src="https://randomuser.me/api/portraits/men/32.jpg"
+                    alt="profile"
+                >
+
+                <div>
+
+                    <h4>
+                        Admin User
+                    </h4>
+
+                    <small>
+                        Praveen
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Dashboard Title -->
+
+        <section class="page-title">
+
+            <h1>
+                Admin Dashboard
+            </h1>
+
+            <p>
+                Manage users, revenue, projects and tasks dynamically.
+            </p>
+
+        </section>
+
+        <!-- =================================
+             Dynamic Dashboard Cards
+        ================================== -->
+
+        <section class="cards">
+
+            <!-- Users Card -->
+
+            <div class="card">
+
+                <div class="card-icon users">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div>
+                    <h3>Total Users</h3>
+                    <h2 id="usersCount">
+                        0
+                    </h2>
+                </div>
+
+            </div>
+
+            <!-- Revenue Card -->
+
+            <div class="card">
+
+                <div class="card-icon revenue">
+                    <i class="fa-solid fa-dollar-sign"></i>
+                </div>
+
+                <div>
+
+                    <h3>Total Revenue</h3>
+                    <h2 id="revenueCount">
+                        $0
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <!-- Projects Card -->
+
+            <div class="card">
+
+                <div class="card-icon projects">
+                    <i class="fa-solid fa-diagram-project"></i>
+                </div>
+
+                <div>
+                <h3>Total Projects</h3>
+                <h2 id="projectsCount">
+                    0
+                </h2>
+                </div>
+
+            </div>
+
+            <!-- Tasks Card -->
+
+            <div class="card">
+
+                <div class="card-icon tasks">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+
+                <div>
+                    <h3>Pending Tasks</h3>
+                    <h2 id="tasksCount">
+                        0
+                    </h2>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+              User Management
+        ================================== -->
+
+        <section class="form-section" id="usersSection">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>
+                        Add User
+                    </h2>
+                </div>
+
+                <form id="userForm">
+
+                    <input
+                        type="text"
+                        id="userName"
+                        placeholder="Enter username"
+                        required
+                    >
+
+                    <input
+                        type="email"
+                        id="userEmail"
+                        placeholder="Enter email"
+                        required
+                    >
+
+                    <button type="submit">
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        Add User
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+              Revenue Management
+        ================================== -->
+
+        <section class="form-section" id="revenueSection">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>
+                        Add Revenue
+                    </h2>
+                </div>
+
+                <form id="revenueForm">
+
+                    <input
+                        type="number"
+                        id="revenueAmount"
+                        placeholder="Enter revenue amount"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        id="revenueDescription"
+                        placeholder="Revenue description"
+                    >
+
+                    <button type="submit">
+                        <i class="fa-solid fa-money-bill"></i>
+                        Add Revenue
+                    </button>
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+            Project Management
+        ================================== -->
+
+
+        <section class="form-section" id="projectsSection">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>
+                        Add Project
+                    </h2>
+                </div>
+
+                <form id="projectForm">
+
+                <input
+                type="text"
+                id="projectName"
+                placeholder="Enter project name"
+                required
+                >
+
+                <input
+                type="text"
+                id="projectManager"
+                placeholder="Project manager"
+                required
+                >
+
+                <select id="projectStatus">
+
+                <option value="Planning">
+                Planning
+                </option>
+
+                <option value="In Progress">
+                In Progress
+                </option>
+
+                <option value="Completed">
+                Completed
+                </option>
+
+                </select>
+
+                <button type="submit">
+                <i class="fa-solid fa-plus"></i>
+                Add Project
+                </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+              Task Management
+        ================================== -->
+
+        <section class="form-section" id="tasksSection">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>
+                        Add Task
+                    </h2>
+                </div>
+
+                <form id="taskForm">
+
+                    <input
+                        type="text"
+                        id="taskName"
+                        placeholder="Enter task name"
+                        required
+                    >
+
+                    <button type="submit">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Task
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+              Data Management Area
+        ================================== -->
+
+        <section class="dashboard-grid">
+
+            <!-- =========================
+                 Users Table
+            ========================== -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>
+                        Users List
+                    </h2>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>
+                                    Name
+                                </th>
+
+                                <th>
+                                    Email
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                            <!-- Dynamic Users Will Appear Here -->
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- =========================
+                 Revenue History
+            ========================== -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>
+                        Revenue History
+                    </h2>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+
+                                <th>
+                                    Description
+                                </th>
+
+                                <th>
+                                    Amount
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="revenueTable">
+                            <!-- Dynamic Revenue Data -->
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+              Orders And Tasks Section
+        ================================== -->
+
+        <section class="dashboard-grid">
+
+            <!-- Projects -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>
+                    Projects
+                    </h2>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>
+                                    Project Name
+                                </th>
+
+                                <th>
+                                    Manager     
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>   
+                                    Action
+                                </th>
+
+                            </tr>
+                        </thead>
+                        <tbody id="projectsTable">
+                        </tbody>        
+                    </table>
+
+                </div>
+
+            </div>
+            
+            <!-- Tasks -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>
+                        Tasks
+                    </h2>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>
+                                    Task
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+
+                            </tr>
+                        </thead>
+                        <tbody id="tasksTable">
+                            <!-- Dynamic Tasks -->
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
